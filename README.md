@@ -7,6 +7,10 @@ A read-only viewer for a project-local ticket file. One JSON file per project; a
 - The viewer starts from a global OpenCode command, `/tickety`.
 - One instance per project. The port is derived from the project path, so the same project always gets the same URL.
 
+![Tickety showing the sample Harbour project](docs/screenshot.png)
+
+*The kanban viewer showing a sample project, Harbour. Sample data only.*
+
 ## Install (this machine)
 
 ```bash
