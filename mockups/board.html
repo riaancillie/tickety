@@ -1,0 +1,996 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Tickety — Departure board mockup</title>
+    <link rel="stylesheet" href="./fonts.css" />
+    <style>
+      :root {
+        color-scheme: dark;
+        --bg: #131210;
+        --panel: #191814;
+        --ink: #ede5d4;
+        --ink-2: rgba(237, 229, 212, 0.64);
+        --ink-3: rgba(237, 229, 212, 0.42);
+        --rule: rgba(237, 229, 212, 0.12);
+        --rule-soft: rgba(237, 229, 212, 0.07);
+        --accent: #e0654f;
+        --amber: #d9a24f;
+        --serif: "Fraunces Variable", Georgia, serif;
+        --mono: "IBM Plex Mono", ui-monospace, monospace;
+      }
+
+      html {
+        background: var(--bg);
+      }
+
+      body {
+        min-height: 100vh;
+        background:
+          radial-gradient(900px 320px at 50% -140px, rgba(237, 229, 212, 0.045), transparent 70%),
+          var(--bg);
+        color: var(--ink);
+        font-family: var(--serif);
+        -webkit-font-smoothing: antialiased;
+      }
+
+      .frame {
+        max-width: 1180px;
+        margin: 0 auto;
+        border-left: 1px solid var(--rule-soft);
+        border-right: 1px solid var(--rule-soft);
+        min-height: 100vh;
+      }
+
+      /* ---------- masthead ---------- */
+
+      .masthead {
+        position: sticky;
+        top: 0;
+        z-index: 10;
+        border-bottom: 1px solid var(--rule);
+        background: color-mix(in srgb, var(--bg) 90%, transparent);
+        backdrop-filter: blur(10px);
+      }
+
+      .masthead__inner {
+        display: flex;
+        align-items: center;
+        gap: 20px;
+        height: 58px;
+        padding: 0 34px;
+        font-family: var(--mono);
+      }
+
+      .brand {
+        display: inline-flex;
+        align-items: center;
+        gap: 9px;
+        font: 600 11px/1 var(--mono);
+        letter-spacing: 0.24em;
+        color: var(--ink);
+      }
+
+      .brand__mark {
+        width: 7px;
+        height: 7px;
+        border: 1px solid var(--accent);
+        transform: rotate(45deg);
+      }
+
+      .masthead__project {
+        display: flex;
+        align-items: baseline;
+        gap: 10px;
+        padding-left: 20px;
+        border-left: 1px solid var(--rule);
+      }
+
+      .masthead__project h1 {
+        margin: 0;
+        font: 560 18px/1 var(--serif);
+        font-variation-settings: "opsz" 22;
+        letter-spacing: -0.01em;
+      }
+
+      .masthead__project span {
+        font: 400 9px/1 var(--mono);
+        letter-spacing: 0.14em;
+        color: var(--ink-3);
+        text-transform: uppercase;
+      }
+
+      .masthead__right {
+        display: flex;
+        align-items: center;
+        gap: 18px;
+        margin-left: auto;
+        font: 500 9px/1 var(--mono);
+        letter-spacing: 0.14em;
+        color: var(--ink-3);
+        text-transform: uppercase;
+      }
+
+      .live {
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        color: var(--ink-2);
+      }
+
+      .live__dot {
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+        background: var(--accent);
+        box-shadow: 0 0 10px rgba(224, 101, 79, 0.55);
+      }
+
+      /* ---------- tally ---------- */
+
+      .tally {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        border-bottom: 1px solid var(--rule);
+      }
+
+      .tally__item {
+        padding: 26px 34px 22px;
+        border-left: 1px solid var(--rule-soft);
+      }
+
+      .tally__item:first-child {
+        border-left: 0;
+      }
+
+      .tally__num {
+        display: block;
+        font: 300 46px/0.9 var(--mono);
+        letter-spacing: -0.05em;
+        font-variant-numeric: tabular-nums;
+        color: var(--ink);
+      }
+
+      .tally__item--hot .tally__num {
+        color: var(--accent);
+      }
+
+      .tally__item--amber .tally__num {
+        color: var(--amber);
+      }
+
+      .tally__label {
+        display: block;
+        margin-top: 10px;
+        font: 500 9px/1 var(--mono);
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+        color: var(--ink-3);
+      }
+
+      /* ---------- controls ---------- */
+
+      .controls {
+        display: flex;
+        align-items: center;
+        gap: 18px;
+        padding: 13px 34px;
+        border-bottom: 1px solid var(--rule);
+        font: 500 9px/1 var(--mono);
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: var(--ink-3);
+      }
+
+      .controls__search {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        flex: 1;
+        min-width: 0;
+      }
+
+      .controls__search input {
+        width: 100%;
+        max-width: 300px;
+        padding: 2px 0;
+        border: 0;
+        border-bottom: 1px solid var(--rule);
+        background: transparent;
+        outline: none;
+        font: 400 11px/1.4 var(--mono);
+        color: var(--ink);
+        letter-spacing: 0.02em;
+      }
+
+      .controls__search input::placeholder {
+        color: var(--ink-3);
+        text-transform: uppercase;
+        letter-spacing: 0.12em;
+        font-size: 9px;
+      }
+
+      .controls__spacer {
+        flex: 1;
+      }
+
+      .controls__mode {
+        color: var(--ink-2);
+        border-bottom: 1px solid var(--ink-3);
+      }
+
+      /* ---------- board ---------- */
+
+      .board {
+        padding: 0 34px;
+      }
+
+      .board__head {
+        display: flex;
+        align-items: baseline;
+        gap: 12px;
+        padding: 30px 0 10px;
+      }
+
+      .board__head h2 {
+        margin: 0;
+        font: 600 10px/1 var(--mono);
+        letter-spacing: 0.2em;
+        text-transform: uppercase;
+        color: var(--ink-2);
+      }
+
+      .board__head .count {
+        font: 400 10px/1 var(--mono);
+        color: var(--ink-3);
+        font-variant-numeric: tabular-nums;
+      }
+
+      .board__head .rule {
+        flex: 1;
+        height: 1px;
+        background: var(--rule-soft);
+      }
+
+      .board__head .note {
+        font: 400 9px/1 var(--mono);
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        color: var(--ink-3);
+      }
+
+      .entry {
+        display: block;
+        border-top: 1px solid var(--rule-soft);
+      }
+
+      .entry:last-child {
+        border-bottom: 1px solid var(--rule-soft);
+      }
+
+      .entry summary {
+        display: grid;
+        grid-template-columns: 3px 86px minmax(0, 1fr) 84px 12px;
+        gap: 18px;
+        align-items: center;
+        padding: 17px 0;
+        cursor: pointer;
+        list-style: none;
+      }
+
+      .entry summary::-webkit-details-marker {
+        display: none;
+      }
+
+      .entry summary:hover {
+        background: linear-gradient(90deg, rgba(237, 229, 212, 0.03), transparent 70%);
+      }
+
+      .entry__rail {
+        align-self: stretch;
+        width: 3px;
+        background: var(--ink-3);
+        opacity: 0.35;
+      }
+
+      .entry--doing .entry__rail {
+        background: var(--accent);
+        opacity: 1;
+        box-shadow: 0 0 12px rgba(224, 101, 79, 0.35);
+      }
+
+      .entry--blocked .entry__rail {
+        background: var(--amber);
+        opacity: 1;
+      }
+
+      .entry__num {
+        font: 300 28px/1 var(--mono);
+        letter-spacing: -0.04em;
+        color: var(--ink);
+        font-variant-numeric: tabular-nums;
+        white-space: nowrap;
+      }
+
+      .entry__num small {
+        font-size: 9px;
+        font-weight: 500;
+        letter-spacing: 0.08em;
+        color: var(--ink-3);
+        vertical-align: 0.55em;
+        margin-right: 2px;
+      }
+
+      .entry--closed .entry__num,
+      .entry--closed .entry__title {
+        color: var(--ink-3);
+      }
+
+      .entry__main {
+        min-width: 0;
+      }
+
+      .entry__status {
+        display: flex;
+        align-items: center;
+        gap: 7px;
+        margin-bottom: 6px;
+        font: 500 9px/1 var(--mono);
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: var(--ink-3);
+      }
+
+      .entry__status b {
+        font-weight: 500;
+      }
+
+      .entry--doing .entry__status b {
+        color: var(--accent);
+      }
+
+      .entry--blocked .entry__status b {
+        color: var(--amber);
+      }
+
+      .entry__title {
+        display: block;
+        overflow: hidden;
+        font: 460 17px/1.25 var(--serif);
+        font-variation-settings: "opsz" 28;
+        letter-spacing: -0.008em;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+
+      .entry--doing .entry__title,
+      .entry--blocked .entry__title {
+        font-size: 18px;
+      }
+
+      .entry__meta {
+        display: flex;
+        gap: 9px;
+        margin-top: 6px;
+        font: 400 9px/1 var(--mono);
+        letter-spacing: 0.06em;
+        color: var(--ink-3);
+        text-transform: uppercase;
+      }
+
+      .entry__age {
+        font: 400 10px/1 var(--mono);
+        color: var(--ink-3);
+        text-align: right;
+        font-variant-numeric: tabular-nums;
+        white-space: nowrap;
+      }
+
+      .entry__chev {
+        width: 8px;
+        height: 8px;
+        border-right: 1px solid var(--ink-3);
+        border-bottom: 1px solid var(--ink-3);
+        transform: rotate(-45deg);
+        transition: transform 140ms ease;
+      }
+
+      .entry[open] .entry__chev {
+        transform: rotate(45deg) translateY(-2px);
+      }
+
+      .entry[open] summary {
+        background: rgba(237, 229, 212, 0.028);
+      }
+
+      .entry__detail {
+        display: grid;
+        grid-template-columns: 86px minmax(0, 1fr);
+        gap: 18px;
+        padding: 0 0 22px;
+      }
+
+      .entry__detail-inner {
+        grid-column: 2;
+        max-width: 72ch;
+        padding: 14px 18px;
+        border-left: 1px solid var(--rule);
+        background: rgba(237, 229, 212, 0.018);
+      }
+
+      .entry__detail p {
+        margin: 0 0 13px;
+        font: 400 13px/1.7 var(--serif);
+        color: var(--ink-2);
+        text-wrap: pretty;
+      }
+
+      .files {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+        margin-bottom: 12px;
+      }
+
+      .file {
+        padding: 4px 6px;
+        border: 1px solid var(--rule);
+        font: 400 9px/1 var(--mono);
+        letter-spacing: 0.02em;
+        color: var(--ink-2);
+      }
+
+      .detail-meta {
+        font: 400 9px/1.5 var(--mono);
+        letter-spacing: 0.04em;
+        color: var(--ink-3);
+      }
+
+      /* ---------- specimens ---------- */
+
+      .specimens {
+        margin-top: 54px;
+        padding: 24px 34px 10px;
+        border-top: 1px solid var(--rule);
+      }
+
+      .specimens__grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 1px;
+        background: var(--rule-soft);
+        border: 1px solid var(--rule-soft);
+      }
+
+      .specimen {
+        padding: 20px;
+        background: var(--bg);
+      }
+
+      .specimen__label {
+        margin-bottom: 12px;
+        font: 500 9px/1 var(--mono);
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+        color: var(--ink-3);
+      }
+
+      .specimen h3 {
+        margin: 0 0 6px;
+        font: 540 16px/1.3 var(--serif);
+        letter-spacing: -0.01em;
+      }
+
+      .specimen p {
+        margin: 0 0 13px;
+        font: 400 12px/1.65 var(--serif);
+        color: var(--ink-2);
+        text-wrap: pretty;
+      }
+
+      .specimen--missing {
+        border: 1px dashed var(--rule);
+      }
+
+      .pathline {
+        display: inline-block;
+        padding: 6px 8px;
+        border: 1px solid var(--rule);
+        font: 400 10px/1.4 var(--mono);
+        color: var(--ink-2);
+      }
+
+      .notice {
+        padding: 11px 12px;
+        border: 1px solid var(--rule);
+        border-left: 3px solid var(--amber);
+        background: rgba(217, 162, 79, 0.05);
+        font: 400 10.5px/1.6 var(--mono);
+        color: var(--ink-2);
+      }
+
+      .notice strong {
+        display: block;
+        margin-bottom: 2px;
+        font-weight: 500;
+        color: var(--ink);
+      }
+
+      .notice--error {
+        border-left-color: var(--accent);
+        background: rgba(224, 101, 79, 0.05);
+      }
+
+      .empty-slot {
+        display: grid;
+        place-items: center;
+        gap: 7px;
+        min-height: 118px;
+        border: 1px dashed var(--rule);
+        font: 400 10px/1.5 var(--mono);
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--ink-3);
+        text-align: center;
+      }
+
+      /* ---------- footer ---------- */
+
+      .foot {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        padding: 14px 34px 24px;
+        font: 400 9px/1.5 var(--mono);
+        letter-spacing: 0.06em;
+        color: var(--ink-3);
+        text-transform: uppercase;
+      }
+
+      .foot__right {
+        margin-left: auto;
+        display: flex;
+        align-items: center;
+        gap: 16px;
+      }
+
+      .stop {
+        padding: 6px 9px;
+        border: 1px solid var(--rule);
+        background: transparent;
+        font: 500 9px/1 var(--mono);
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        color: var(--ink-3);
+        cursor: pointer;
+      }
+
+      .stop:hover {
+        border-color: var(--accent);
+        color: var(--accent);
+      }
+
+      @media (max-width: 900px) {
+        .masthead__inner {
+          height: auto;
+          min-height: 58px;
+          flex-wrap: wrap;
+          gap: 8px 14px;
+          padding: 12px 22px;
+        }
+
+        .masthead__project {
+          border-left: 0;
+          padding-left: 0;
+        }
+
+        .masthead__right {
+          width: 100%;
+          margin-left: 0;
+          justify-content: space-between;
+        }
+
+        .tally {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+
+        .tally__item {
+          padding: 18px 22px 16px;
+        }
+
+        .tally__item:nth-child(3) {
+          border-left: 0;
+        }
+
+        .tally__num {
+          font-size: 36px;
+        }
+
+        .controls,
+        .board,
+        .specimens,
+        .foot {
+          padding-left: 22px;
+          padding-right: 22px;
+        }
+
+        .entry summary {
+          grid-template-columns: 3px 64px minmax(0, 1fr) 12px;
+          gap: 12px;
+        }
+
+        .entry__age {
+          display: none;
+        }
+
+        .entry__detail {
+          grid-template-columns: 64px minmax(0, 1fr);
+          gap: 12px;
+        }
+
+        .entry__title,
+        .entry--doing .entry__title,
+        .entry--blocked .entry__title {
+          font-size: 16px;
+        }
+
+        .specimens__grid {
+          grid-template-columns: 1fr;
+        }
+
+        .foot {
+          flex-wrap: wrap;
+        }
+
+        .foot__right {
+          width: 100%;
+          margin-left: 0;
+          justify-content: space-between;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="frame">
+      <header class="masthead">
+        <div class="masthead__inner">
+          <span class="brand"><span class="brand__mark" aria-hidden="true"></span>TICKETY</span>
+          <div class="masthead__project">
+            <h1>Harbour</h1>
+            <span>board 01</span>
+          </div>
+          <div class="masthead__right">
+            <span>port 4712</span>
+            <span class="live"><span class="live__dot" aria-hidden="true"></span>live · 4s</span>
+          </div>
+        </div>
+      </header>
+
+      <section class="tally" aria-label="Ticket counts">
+        <div class="tally__item tally__item--hot">
+          <span class="tally__num">04</span>
+          <span class="tally__label">in flight</span>
+        </div>
+        <div class="tally__item">
+          <span class="tally__num">11</span>
+          <span class="tally__label">open</span>
+        </div>
+        <div class="tally__item tally__item--amber">
+          <span class="tally__num">02</span>
+          <span class="tally__label">blocked</span>
+        </div>
+        <div class="tally__item">
+          <span class="tally__num">03</span>
+          <span class="tally__label">settled</span>
+        </div>
+      </section>
+
+      <div class="controls">
+        <label class="controls__search">
+          <svg width="11" height="11" viewBox="0 0 12 12" fill="none" aria-hidden="true">
+            <circle cx="5.2" cy="5.2" r="3.7" stroke="currentColor" stroke-width="1.1" />
+            <path d="m8 8 2.6 2.6" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" />
+          </svg>
+          <input type="search" placeholder="filter tickets" aria-label="Filter tickets" />
+        </label>
+        <span class="controls__spacer"></span>
+        <span class="controls__mode">all priorities</span>
+        <span>oldest first</span>
+      </div>
+
+      <section class="board" aria-labelledby="now">
+        <div class="board__head">
+          <h2 id="now">Now</h2>
+          <span class="count">04</span>
+          <span class="rule" aria-hidden="true"></span>
+          <span class="note">blocked first</span>
+        </div>
+
+        <details class="entry entry--blocked" open>
+          <summary>
+            <span class="entry__rail" aria-hidden="true"></span>
+            <span class="entry__num"><small>T-</small>15</span>
+            <span class="entry__main">
+              <span class="entry__status"><b>blocked</b> · urgent</span>
+              <span class="entry__title">Stripe sandbox credentials never arrived</span>
+              <span class="entry__meta"><span>#billing</span><span>waiting on external</span></span>
+            </span>
+            <span class="entry__age">1h</span>
+            <span class="entry__chev" aria-hidden="true"></span>
+          </summary>
+          <div class="entry__detail">
+            <div class="entry__detail-inner">
+              <p>
+                The sandbox key was rotated by the provider and the new values never landed in the shared vault.
+                Everything downstream of checkout is tested against mocks until this clears.
+              </p>
+              <div class="files">
+                <span class="file">.env.local</span>
+                <span class="file">src/billing/stripe.ts</span>
+              </div>
+              <div class="detail-meta">created 09 Dec 16:40 · updated 10 Dec 21:52 · blocked by T-14</div>
+            </div>
+          </div>
+        </details>
+
+        <details class="entry entry--blocked">
+          <summary>
+            <span class="entry__rail" aria-hidden="true"></span>
+            <span class="entry__num"><small>T-</small>11</span>
+            <span class="entry__main">
+              <span class="entry__status"><b>blocked</b> · normal</span>
+              <span class="entry__title">Postgres 17 upgrade blocks staging</span>
+              <span class="entry__meta"><span>#infra</span><span>restore drill pending</span></span>
+            </span>
+            <span class="entry__age">3h</span>
+            <span class="entry__chev" aria-hidden="true"></span>
+          </summary>
+        </details>
+
+        <details class="entry entry--doing">
+          <summary>
+            <span class="entry__rail" aria-hidden="true"></span>
+            <span class="entry__num"><small>T-</small>14</span>
+            <span class="entry__main">
+              <span class="entry__status"><b>doing</b> · high</span>
+              <span class="entry__title">Ship the billing webhook retry queue</span>
+              <span class="entry__meta"><span>#billing</span><span>#api</span><span>3 files</span></span>
+            </span>
+            <span class="entry__age">2m</span>
+            <span class="entry__chev" aria-hidden="true"></span>
+          </summary>
+        </details>
+
+        <details class="entry entry--doing">
+          <summary>
+            <span class="entry__rail" aria-hidden="true"></span>
+            <span class="entry__num"><small>T-</small>22</span>
+            <span class="entry__main">
+              <span class="entry__status"><b>doing</b> · normal</span>
+              <span class="entry__title">Audit contrast on the settings page</span>
+              <span class="entry__meta"><span>#a11y</span><span>2 files</span></span>
+            </span>
+            <span class="entry__age">12m</span>
+            <span class="entry__chev" aria-hidden="true"></span>
+          </summary>
+        </details>
+      </section>
+
+      <section class="board" aria-labelledby="next">
+        <div class="board__head">
+          <h2 id="next">Next</h2>
+          <span class="count">07</span>
+          <span class="rule" aria-hidden="true"></span>
+          <span class="note">priority, then age</span>
+        </div>
+
+        <details class="entry">
+          <summary>
+            <span class="entry__rail" aria-hidden="true"></span>
+            <span class="entry__num"><small>T-</small>18</span>
+            <span class="entry__main">
+              <span class="entry__status"><b>todo</b> · urgent</span>
+              <span class="entry__title">Fix flaky checkout e2e on CI</span>
+              <span class="entry__meta"><span>#ci</span><span>4 files</span></span>
+            </span>
+            <span class="entry__age">26m</span>
+            <span class="entry__chev" aria-hidden="true"></span>
+          </summary>
+        </details>
+
+        <details class="entry">
+          <summary>
+            <span class="entry__rail" aria-hidden="true"></span>
+            <span class="entry__num"><small>T-</small>17</span>
+            <span class="entry__main">
+              <span class="entry__status"><b>todo</b> · high</span>
+              <span class="entry__title">Replace dashboard polling with SSE</span>
+              <span class="entry__meta"><span>#viewer</span><span>#realtime</span><span>3 files</span></span>
+            </span>
+            <span class="entry__age">18m</span>
+            <span class="entry__chev" aria-hidden="true"></span>
+          </summary>
+        </details>
+
+        <details class="entry">
+          <summary>
+            <span class="entry__rail" aria-hidden="true"></span>
+            <span class="entry__num"><small>T-</small>25</span>
+            <span class="entry__main">
+              <span class="entry__status"><b>todo</b> · high</span>
+              <span class="entry__title">Write the incident runbook for the API outage</span>
+              <span class="entry__meta"><span>#ops</span><span>docs</span></span>
+            </span>
+            <span class="entry__age">1d</span>
+            <span class="entry__chev" aria-hidden="true"></span>
+          </summary>
+        </details>
+
+        <details class="entry">
+          <summary>
+            <span class="entry__rail" aria-hidden="true"></span>
+            <span class="entry__num"><small>T-</small>23</span>
+            <span class="entry__main">
+              <span class="entry__status"><b>todo</b> · normal</span>
+              <span class="entry__title">Split worker queue per tenant</span>
+              <span class="entry__meta"><span>#infra</span><span>#workers</span></span>
+            </span>
+            <span class="entry__age">4h</span>
+            <span class="entry__chev" aria-hidden="true"></span>
+          </summary>
+        </details>
+
+        <details class="entry">
+          <summary>
+            <span class="entry__rail" aria-hidden="true"></span>
+            <span class="entry__num"><small>T-</small>24</span>
+            <span class="entry__main">
+              <span class="entry__status"><b>todo</b> · normal</span>
+              <span class="entry__title">Add an empty state to the deployments table</span>
+              <span class="entry__meta"><span>#ui</span><span>2 files</span></span>
+            </span>
+            <span class="entry__age">6h</span>
+            <span class="entry__chev" aria-hidden="true"></span>
+          </summary>
+        </details>
+
+        <details class="entry">
+          <summary>
+            <span class="entry__rail" aria-hidden="true"></span>
+            <span class="entry__num"><small>T-</small>21</span>
+            <span class="entry__main">
+              <span class="entry__status"><b>todo</b> · low</span>
+              <span class="entry__title">Token refresh loop on Safari</span>
+              <span class="entry__meta"><span>#auth</span><span>#safari</span></span>
+            </span>
+            <span class="entry__age">2h</span>
+            <span class="entry__chev" aria-hidden="true"></span>
+          </summary>
+        </details>
+
+        <details class="entry">
+          <summary>
+            <span class="entry__rail" aria-hidden="true"></span>
+            <span class="entry__num"><small>T-</small>26</span>
+            <span class="entry__main">
+              <span class="entry__status"><b>todo</b> · low</span>
+              <span class="entry__title">Remove the legacy CSV exporter</span>
+              <span class="entry__meta"><span>#cleanup</span></span>
+            </span>
+            <span class="entry__age">3d</span>
+            <span class="entry__chev" aria-hidden="true"></span>
+          </summary>
+        </details>
+      </section>
+
+      <section class="board" aria-labelledby="later">
+        <div class="board__head">
+          <h2 id="later">Later</h2>
+          <span class="count">03</span>
+          <span class="rule" aria-hidden="true"></span>
+          <span class="note">settled</span>
+        </div>
+
+        <details class="entry entry--closed">
+          <summary>
+            <span class="entry__rail" aria-hidden="true"></span>
+            <span class="entry__num"><small>T-</small>20</span>
+            <span class="entry__main">
+              <span class="entry__status"><b>done</b> · normal</span>
+              <span class="entry__title">Sketch the viewer header</span>
+              <span class="entry__meta"><span>#design</span></span>
+            </span>
+            <span class="entry__age">4h</span>
+            <span class="entry__chev" aria-hidden="true"></span>
+          </summary>
+        </details>
+
+        <details class="entry entry--closed">
+          <summary>
+            <span class="entry__rail" aria-hidden="true"></span>
+            <span class="entry__num"><small>T-</small>12</span>
+            <span class="entry__main">
+              <span class="entry__status"><b>done</b> · normal</span>
+              <span class="entry__title">Decide tickets live in .config/tickety</span>
+              <span class="entry__meta"><span>#setup</span></span>
+            </span>
+            <span class="entry__age">1d</span>
+            <span class="entry__chev" aria-hidden="true"></span>
+          </summary>
+        </details>
+
+        <details class="entry entry--closed">
+          <summary>
+            <span class="entry__rail" aria-hidden="true"></span>
+            <span class="entry__num"><small>T-</small>13</span>
+            <span class="entry__main">
+              <span class="entry__status"><b>dropped</b> · normal</span>
+              <span class="entry__title">Adopt the npm tickety package name</span>
+              <span class="entry__meta"><span>#naming</span></span>
+            </span>
+            <span class="entry__age">2d</span>
+            <span class="entry__chev" aria-hidden="true"></span>
+          </summary>
+        </details>
+      </section>
+
+      <section class="specimens" aria-labelledby="specimens">
+        <div class="board__head" style="padding-top: 0">
+          <h2 id="specimens">State specimens</h2>
+          <span class="rule" aria-hidden="true"></span>
+          <span class="note">not part of the live screen</span>
+        </div>
+        <div class="specimens__grid">
+          <div class="specimen specimen--missing">
+            <div class="specimen__label">No ticket file</div>
+            <h3>Waiting for the first ticket</h3>
+            <p>Nothing written yet. Ask your agent to open one; the board fills in the moment the file appears.</p>
+            <span class="pathline">.config/tickety/tickets.json</span>
+          </div>
+
+          <div class="specimen">
+            <div class="specimen__label">Unreadable file</div>
+            <div class="notice notice--error">
+              <div>
+                <strong>tickets.json could not be read</strong>
+                Expected ',' or '}' after property value · line 7, column 3
+              </div>
+            </div>
+            <p style="margin-top: 12px; margin-bottom: 0">Last readable snapshot stays, dimmed, until it is fixed.</p>
+          </div>
+
+          <div class="specimen">
+            <div class="specimen__label">Not ignored by git</div>
+            <div class="notice">
+              <div>
+                <strong>tickets.json is tracked or not ignored</strong>
+                Ask your agent to add .config/tickety/ to .gitignore.
+              </div>
+            </div>
+            <p style="margin-top: 12px; margin-bottom: 0">The viewer warns; it never edits the repository.</p>
+          </div>
+
+          <div class="specimen">
+            <div class="specimen__label">Empty</div>
+            <div class="empty-slot">
+              <span>No tickets yet</span>
+              <span style="opacity: 0.7">ask your agent to open one</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <footer class="foot">
+        <span>board 01</span>
+        <span>mockup B · departure</span>
+        <span>read-only</span>
+        <span>.config/tickety/tickets.json</span>
+        <div class="foot__right">
+          <span>edits go through your agent</span>
+          <button class="stop" type="button">stop viewer</button>
+        </div>
+      </footer>
+    </div>
+  </body>
+</html>

@@ -1,0 +1,1154 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Tickety — Dispatch mockup</title>
+    <link rel="stylesheet" href="./fonts.css" />
+    <style>
+      :root {
+        color-scheme: light;
+        --paper: #f4eee1;
+        --raised: #faf6ec;
+        --sunk: #ebe2d0;
+        --ink: #1c1a16;
+        --ink-2: rgba(28, 26, 22, 0.66);
+        --ink-3: rgba(28, 26, 22, 0.46);
+        --rule: rgba(28, 26, 22, 0.14);
+        --rule-soft: rgba(28, 26, 22, 0.08);
+        --accent: #b23a2a;
+        --warn: #8a5a12;
+        --done: rgba(28, 26, 22, 0.34);
+        --serif: "Fraunces Variable", Georgia, serif;
+        --mono: "IBM Plex Mono", ui-monospace, monospace;
+      }
+
+      html {
+        background: var(--paper);
+      }
+
+      body {
+        min-height: 100vh;
+        background: var(--paper);
+        color: var(--ink);
+        font-family: var(--serif);
+        -webkit-font-smoothing: antialiased;
+        text-rendering: optimizeLegibility;
+      }
+
+      a {
+        color: inherit;
+      }
+
+      /* ---------- top bar ---------- */
+
+      .topbar {
+        position: sticky;
+        top: 0;
+        z-index: 10;
+        border-bottom: 1px solid var(--rule);
+        background: color-mix(in srgb, var(--paper) 92%, transparent);
+        backdrop-filter: blur(8px);
+      }
+
+      .topbar__inner {
+        display: flex;
+        align-items: center;
+        gap: 18px;
+        max-width: 1160px;
+        height: 64px;
+        margin: 0 auto;
+        padding: 0 40px;
+      }
+
+      .brand {
+        display: inline-flex;
+        align-items: center;
+        gap: 9px;
+        font: 600 12px/1 var(--mono);
+        letter-spacing: 0.2em;
+        color: var(--ink);
+        text-decoration: none;
+      }
+
+      .brand svg {
+        display: block;
+        color: var(--accent);
+      }
+
+      .topbar__divider {
+        width: 1px;
+        height: 22px;
+        background: var(--rule);
+      }
+
+      .project {
+        display: flex;
+        align-items: baseline;
+        gap: 10px;
+        min-width: 0;
+      }
+
+      .project__name {
+        margin: 0;
+        font: 560 19px/1.1 var(--serif);
+        font-variation-settings: "opsz" 24;
+        letter-spacing: -0.01em;
+        white-space: nowrap;
+      }
+
+      .project__meta {
+        font: 400 10px/1 var(--mono);
+        letter-spacing: 0.08em;
+        color: var(--ink-3);
+        text-transform: uppercase;
+        white-space: nowrap;
+      }
+
+      .counts {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        margin-left: auto;
+        font: 500 10px/1 var(--mono);
+        letter-spacing: 0.1em;
+        color: var(--ink-3);
+        text-transform: uppercase;
+        white-space: nowrap;
+      }
+
+      .counts b {
+        color: var(--ink);
+        font-weight: 500;
+        font-size: 12px;
+        font-variant-numeric: tabular-nums;
+        margin-right: 4px;
+      }
+
+      .counts .counts__hot b {
+        color: var(--accent);
+      }
+
+      .live {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding-left: 16px;
+        border-left: 1px solid var(--rule);
+        font: 500 10px/1 var(--mono);
+        letter-spacing: 0.08em;
+        color: var(--ink-2);
+        text-transform: uppercase;
+        white-space: nowrap;
+      }
+
+      .live__dot {
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+        background: var(--accent);
+        box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 18%, transparent);
+      }
+
+      /* ---------- shell ---------- */
+
+      .shell {
+        max-width: 1160px;
+        margin: 0 auto;
+        padding: 42px 40px 72px;
+      }
+
+      .section {
+        margin-top: 46px;
+      }
+
+      .section:first-child {
+        margin-top: 0;
+      }
+
+      .section-head {
+        display: flex;
+        align-items: baseline;
+        gap: 12px;
+        margin-bottom: 16px;
+      }
+
+      .eyebrow {
+        font: 600 10px/1 var(--mono);
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+        color: var(--ink-2);
+      }
+
+      .section-count {
+        font: 400 11px/1 var(--mono);
+        color: var(--ink-3);
+        font-variant-numeric: tabular-nums;
+      }
+
+      .section-rule {
+        flex: 1;
+        height: 1px;
+        background: var(--rule-soft);
+      }
+
+      .section-note {
+        font: 400 10px/1 var(--mono);
+        color: var(--ink-3);
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+      }
+
+      /* ---------- in-flight stubs ---------- */
+
+      .stub-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 14px;
+      }
+
+      .stub {
+        position: relative;
+        display: grid;
+        grid-template-columns: 58px minmax(0, 1fr);
+        min-height: 172px;
+        overflow: hidden;
+        background: var(--raised);
+        border: 1px solid var(--rule);
+        border-radius: 6px;
+        transition: border-color 160ms ease, transform 160ms ease;
+      }
+
+      .stub:hover {
+        border-color: rgba(28, 26, 22, 0.26);
+        transform: translateY(-1px);
+      }
+
+      .stub__spine {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 3px;
+        background: var(--sunk);
+        border-right: 1px dashed var(--rule);
+        font-family: var(--mono);
+      }
+
+      .stub--blocked .stub__spine {
+        box-shadow: inset 2px 0 0 var(--warn);
+      }
+
+      .stub__spine::before,
+      .stub__spine::after {
+        content: "";
+        position: absolute;
+        right: -6px;
+        width: 11px;
+        height: 11px;
+        border: 1px solid var(--rule);
+        border-radius: 50%;
+        background: var(--paper);
+      }
+
+      .stub__spine::before {
+        top: -6px;
+      }
+
+      .stub__spine::after {
+        bottom: -6px;
+      }
+
+      .stub__t {
+        font-size: 9px;
+        letter-spacing: 0.14em;
+        color: var(--ink-3);
+      }
+
+      .stub__num {
+        font-size: 22px;
+        font-weight: 500;
+        letter-spacing: -0.02em;
+        color: var(--ink-2);
+        font-variant-numeric: tabular-nums;
+      }
+
+      .stub__body {
+        display: flex;
+        flex-direction: column;
+        gap: 11px;
+        padding: 15px 18px 14px;
+        min-width: 0;
+      }
+
+      .stub__top {
+        display: flex;
+        align-items: center;
+        gap: 9px;
+        min-width: 0;
+      }
+
+      .stamp {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 5px 7px 4px;
+        border: 1px solid currentColor;
+        border-radius: 2px;
+        font: 600 9px/1 var(--mono);
+        letter-spacing: 0.13em;
+        text-transform: uppercase;
+        color: var(--accent);
+        transform: rotate(-1.4deg);
+        white-space: nowrap;
+      }
+
+      .stamp::before {
+        content: "";
+        width: 4px;
+        height: 4px;
+        border-radius: 50%;
+        background: currentColor;
+      }
+
+      .stamp--blocked {
+        color: var(--warn);
+        transform: rotate(1.1deg);
+      }
+
+      .prio {
+        font: 500 9px/1 var(--mono);
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: var(--ink-3);
+        white-space: nowrap;
+      }
+
+      .prio--urgent,
+      .prio--high {
+        color: var(--ink-2);
+      }
+
+      .prio--urgent {
+        color: var(--accent);
+      }
+
+      .stub__updated {
+        margin-left: auto;
+        font: 400 10px/1 var(--mono);
+        color: var(--ink-3);
+        white-space: nowrap;
+      }
+
+      .stub__title {
+        margin: 0;
+        font: 560 21px/1.18 var(--serif);
+        font-variation-settings: "opsz" 36;
+        letter-spacing: -0.012em;
+        text-wrap: balance;
+      }
+
+      .stub__meta {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin-top: auto;
+        font: 400 10px/1 var(--mono);
+        letter-spacing: 0.03em;
+        color: var(--ink-3);
+      }
+
+      .stub__meta .dot {
+        width: 2px;
+        height: 2px;
+        border-radius: 50%;
+        background: currentColor;
+        opacity: 0.7;
+      }
+
+      .tag {
+        font: 400 10px/1 var(--mono);
+        color: var(--ink-3);
+        white-space: nowrap;
+      }
+
+      /* ---------- queue ---------- */
+
+      .queue .section-head {
+        align-items: center;
+      }
+
+      .tools {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .search {
+        display: flex;
+        align-items: center;
+        gap: 7px;
+        width: 184px;
+        padding: 7px 9px;
+        border: 1px solid var(--rule);
+        border-radius: 3px;
+        background: rgba(28, 26, 22, 0.03);
+        color: var(--ink-3);
+      }
+
+      .search svg {
+        flex: none;
+      }
+
+      .search input {
+        width: 100%;
+        border: 0;
+        background: transparent;
+        outline: none;
+        font: 400 11px/1 var(--mono);
+        color: var(--ink);
+      }
+
+      .search input::placeholder {
+        color: var(--ink-3);
+      }
+
+      .chips {
+        display: flex;
+        gap: 5px;
+      }
+
+      .chip {
+        padding: 6px 9px;
+        border: 1px solid var(--rule);
+        border-radius: 2px;
+        background: transparent;
+        font: 500 9px/1 var(--mono);
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        color: var(--ink-3);
+        cursor: pointer;
+      }
+
+      .chip.is-on {
+        border-color: var(--ink-2);
+        color: var(--ink);
+        background: var(--raised);
+      }
+
+      .rows {
+        border-bottom: 1px solid var(--rule-soft);
+      }
+
+      .row {
+        display: block;
+      }
+
+      .row summary {
+        display: grid;
+        grid-template-columns: 66px minmax(0, 1fr) 92px 84px 14px;
+        align-items: center;
+        gap: 12px;
+        padding: 13px 8px;
+        border-top: 1px solid var(--rule-soft);
+        cursor: pointer;
+        list-style: none;
+        transition: background 120ms ease;
+      }
+
+      .row summary::-webkit-details-marker {
+        display: none;
+      }
+
+      .row summary:hover {
+        background: rgba(28, 26, 22, 0.03);
+      }
+
+      .row[open] summary {
+        background: var(--raised);
+      }
+
+      .row__id {
+        font: 500 11px/1 var(--mono);
+        letter-spacing: 0.04em;
+        color: var(--ink-3);
+        font-variant-numeric: tabular-nums;
+      }
+
+      .row__title {
+        overflow: hidden;
+        font: 450 15px/1.3 var(--serif);
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+
+      .row__prio {
+        font: 500 9px/1 var(--mono);
+        letter-spacing: 0.11em;
+        text-transform: uppercase;
+        color: var(--ink-3);
+      }
+
+      .row__prio--urgent {
+        color: var(--accent);
+      }
+
+      .row__prio--high {
+        color: var(--ink-2);
+      }
+
+      .row__age {
+        font: 400 10px/1 var(--mono);
+        color: var(--ink-3);
+        text-align: right;
+        font-variant-numeric: tabular-nums;
+        white-space: nowrap;
+      }
+
+      .row__toggle {
+        display: grid;
+        place-items: center;
+        color: var(--ink-3);
+        transition: transform 140ms ease;
+      }
+
+      .row[open] .row__toggle {
+        transform: rotate(90deg);
+      }
+
+      .row__body {
+        padding: 2px 8px 20px 86px;
+      }
+
+      .row__details {
+        max-width: 68ch;
+        margin: 0 0 14px;
+        font: 400 13.5px/1.65 var(--serif);
+        color: var(--ink-2);
+        text-wrap: pretty;
+      }
+
+      .row__files {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+        margin-bottom: 12px;
+      }
+
+      .file {
+        padding: 4px 6px;
+        border: 1px solid var(--rule);
+        border-radius: 2px;
+        font: 400 10px/1 var(--mono);
+        color: var(--ink-2);
+      }
+
+      .row__detail-meta {
+        font: 400 10px/1 var(--mono);
+        letter-spacing: 0.02em;
+        color: var(--ink-3);
+      }
+
+      /* ---------- settled ---------- */
+
+      .settled {
+        border-top: 1px solid var(--rule-soft);
+      }
+
+      .settled > summary {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 14px 8px;
+        cursor: pointer;
+        list-style: none;
+      }
+
+      .settled > summary::-webkit-details-marker {
+        display: none;
+      }
+
+      .settled__count {
+        font: 400 10px/1 var(--mono);
+        color: var(--ink-3);
+      }
+
+      .settled__body {
+        padding-bottom: 4px;
+      }
+
+      .settled-row {
+        display: grid;
+        grid-template-columns: 66px minmax(0, 1fr) 92px 84px;
+        gap: 12px;
+        align-items: center;
+        padding: 10px 8px;
+        border-top: 1px solid var(--rule-soft);
+      }
+
+      .settled-row .row__title {
+        color: var(--ink-3);
+        text-decoration: line-through;
+        text-decoration-thickness: 1px;
+        text-decoration-color: rgba(28, 26, 22, 0.3);
+      }
+
+      .settled-row .row__id {
+        color: var(--done);
+      }
+
+      /* ---------- specimens ---------- */
+
+      .specimens {
+        margin-top: 64px;
+        padding-top: 24px;
+        border-top: 1px solid var(--rule);
+      }
+
+      .specimens__grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 14px;
+      }
+
+      .specimen {
+        border: 1px solid var(--rule);
+        border-radius: 4px;
+        background: var(--raised);
+        padding: 18px;
+      }
+
+      .specimen__label {
+        margin-bottom: 14px;
+        font: 500 9px/1 var(--mono);
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: var(--ink-3);
+      }
+
+      .specimen h3 {
+        margin: 0 0 6px;
+        font: 560 17px/1.25 var(--serif);
+        letter-spacing: -0.01em;
+      }
+
+      .specimen p {
+        margin: 0 0 14px;
+        font: 400 12.5px/1.6 var(--serif);
+        color: var(--ink-2);
+        text-wrap: pretty;
+      }
+
+      .specimen--missing {
+        border-style: dashed;
+        background: transparent;
+      }
+
+      .pathline {
+        display: inline-block;
+        padding: 6px 8px;
+        border: 1px solid var(--rule);
+        border-radius: 2px;
+        background: var(--paper);
+        font: 400 10px/1.4 var(--mono);
+        color: var(--ink-2);
+      }
+
+      .notice {
+        display: flex;
+        gap: 10px;
+        align-items: flex-start;
+        padding: 11px 12px;
+        border: 1px solid var(--rule);
+        border-left: 3px solid var(--warn);
+        border-radius: 2px;
+        background: rgba(138, 90, 18, 0.06);
+        font: 400 11px/1.5 var(--mono);
+        color: var(--ink-2);
+      }
+
+      .notice strong {
+        display: block;
+        margin-bottom: 2px;
+        font-weight: 600;
+        color: var(--ink);
+      }
+
+      .notice--error {
+        border-left-color: var(--accent);
+        background: rgba(178, 58, 42, 0.06);
+      }
+
+      .empty-stub {
+        display: grid;
+        place-items: center;
+        gap: 8px;
+        min-height: 132px;
+        border: 1px dashed var(--rule);
+        border-radius: 4px;
+        font: 400 11px/1.4 var(--mono);
+        color: var(--ink-3);
+        text-align: center;
+      }
+
+      .dimmed {
+        opacity: 0.45;
+      }
+
+      /* ---------- footer ---------- */
+
+      .footer {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        max-width: 1160px;
+        margin: 0 auto;
+        padding: 20px 40px 32px;
+        border-top: 1px solid var(--rule);
+        font: 400 10px/1.5 var(--mono);
+        color: var(--ink-3);
+      }
+
+      .footer__right {
+        margin-left: auto;
+        text-align: right;
+      }
+
+      @media (max-width: 900px) {
+        .topbar__inner {
+          height: auto;
+          min-height: 64px;
+          flex-wrap: wrap;
+          gap: 10px 14px;
+          padding: 12px 22px;
+        }
+
+        .counts {
+          order: 3;
+          width: 100%;
+          margin-left: 0;
+          gap: 14px;
+        }
+
+        .live {
+          margin-left: auto;
+          padding-left: 0;
+          border-left: 0;
+        }
+
+        .shell {
+          padding: 28px 22px 56px;
+        }
+
+        .stub-grid,
+        .specimens__grid {
+          grid-template-columns: 1fr;
+        }
+
+        .tools {
+          width: 100%;
+        }
+
+        .search {
+          flex: 1;
+          width: auto;
+        }
+
+        .queue .section-head {
+          flex-wrap: wrap;
+        }
+
+        .row summary {
+          grid-template-columns: 58px minmax(0, 1fr) 64px 14px;
+        }
+
+        .row__prio {
+          display: none;
+        }
+
+        .row__body {
+          padding-left: 74px;
+        }
+
+        .settled-row {
+          grid-template-columns: 58px minmax(0, 1fr) 64px;
+        }
+
+        .settled-row .row__age {
+          display: none;
+        }
+
+        .footer {
+          flex-wrap: wrap;
+          padding: 18px 22px 28px;
+        }
+
+        .footer__right {
+          margin-left: 0;
+          text-align: left;
+        }
+      }
+
+      @media (max-width: 560px) {
+        .project__meta,
+        .counts span:not(.counts__hot):not(.counts__open) {
+          display: none;
+        }
+
+        .stub__title {
+          font-size: 19px;
+        }
+
+        .row__id {
+          font-size: 10px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="topbar__inner">
+        <a class="brand" href="./index.html">
+          <svg width="18" height="14" viewBox="0 0 18 14" fill="none" aria-hidden="true">
+            <path
+              d="M1 3.5A2.5 2.5 0 0 1 3.5 1h11A2.5 2.5 0 0 1 17 3.5v1a2 2 0 0 0 0 5v1A2.5 2.5 0 0 1 14.5 13h-11A2.5 2.5 0 0 1 1 10.5v-1a2 2 0 0 0 0-5v-1Z"
+              stroke="currentColor"
+              stroke-width="1.2"
+            />
+            <path d="M9 2v10" stroke="currentColor" stroke-width="1.2" stroke-dasharray="1.5 2" />
+          </svg>
+          TICKETY
+        </a>
+        <span class="topbar__divider" aria-hidden="true"></span>
+        <div class="project">
+          <h1 class="project__name">Harbour</h1>
+          <span class="project__meta">ticket board</span>
+        </div>
+        <div class="counts" aria-label="Ticket counts">
+          <span class="counts__hot"><b>04</b>in flight</span>
+          <span class="counts__open"><b>11</b>open</span>
+          <span><b>03</b>settled</span>
+        </div>
+        <span class="live"><span class="live__dot" aria-hidden="true"></span>live · 4s ago</span>
+      </div>
+    </header>
+
+    <main class="shell">
+      <section class="section" aria-labelledby="inflight">
+        <div class="section-head">
+          <h2 class="eyebrow" id="inflight">In flight</h2>
+          <span class="section-count">04</span>
+          <span class="section-rule" aria-hidden="true"></span>
+          <span class="section-note">blocked first, then priority</span>
+        </div>
+
+        <div class="stub-grid">
+          <article class="stub stub--blocked">
+            <div class="stub__spine" aria-label="Ticket 15">
+              <span class="stub__t">T</span>
+              <span class="stub__num">15</span>
+            </div>
+            <div class="stub__body">
+              <div class="stub__top">
+                <span class="stamp stamp--blocked">blocked</span>
+                <span class="prio prio--urgent">urgent</span>
+                <span class="stub__updated">1h ago</span>
+              </div>
+              <h3 class="stub__title">Stripe sandbox credentials never arrived</h3>
+              <div class="stub__meta">
+                <span>waiting on external</span>
+                <span class="dot" aria-hidden="true"></span>
+                <span class="tag">#billing</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="stub stub--blocked">
+            <div class="stub__spine" aria-label="Ticket 11">
+              <span class="stub__t">T</span>
+              <span class="stub__num">11</span>
+            </div>
+            <div class="stub__body">
+              <div class="stub__top">
+                <span class="stamp stamp--blocked">blocked</span>
+                <span class="prio">normal</span>
+                <span class="stub__updated">3h ago</span>
+              </div>
+              <h3 class="stub__title">Postgres 17 upgrade blocks staging</h3>
+              <div class="stub__meta">
+                <span>restore drill pending</span>
+                <span class="dot" aria-hidden="true"></span>
+                <span class="tag">#infra</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="stub">
+            <div class="stub__spine" aria-label="Ticket 14">
+              <span class="stub__t">T</span>
+              <span class="stub__num">14</span>
+            </div>
+            <div class="stub__body">
+              <div class="stub__top">
+                <span class="stamp">doing</span>
+                <span class="prio prio--high">high</span>
+                <span class="stub__updated">2m ago</span>
+              </div>
+              <h3 class="stub__title">Ship the billing webhook retry queue</h3>
+              <div class="stub__meta">
+                <span>3 files</span>
+                <span class="dot" aria-hidden="true"></span>
+                <span class="tag">#billing</span>
+                <span class="tag">#api</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="stub">
+            <div class="stub__spine" aria-label="Ticket 22">
+              <span class="stub__t">T</span>
+              <span class="stub__num">22</span>
+            </div>
+            <div class="stub__body">
+              <div class="stub__top">
+                <span class="stamp">doing</span>
+                <span class="prio">normal</span>
+                <span class="stub__updated">12m ago</span>
+              </div>
+              <h3 class="stub__title">Audit contrast on the settings page</h3>
+              <div class="stub__meta">
+                <span>2 files</span>
+                <span class="dot" aria-hidden="true"></span>
+                <span class="tag">#a11y</span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="section queue" aria-labelledby="queue">
+        <div class="section-head">
+          <h2 class="eyebrow" id="queue">Queue</h2>
+          <span class="section-count">07</span>
+          <span class="section-rule" aria-hidden="true"></span>
+          <div class="tools">
+            <label class="search">
+              <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true">
+                <circle cx="5.2" cy="5.2" r="3.7" stroke="currentColor" stroke-width="1.1" />
+                <path d="m8 8 2.6 2.6" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" />
+              </svg>
+              <input type="search" placeholder="Search tickets" aria-label="Search tickets" />
+            </label>
+            <div class="chips" role="group" aria-label="Priority filter">
+              <button class="chip is-on" type="button">All</button>
+              <button class="chip" type="button">High+</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="rows">
+          <details class="row" open>
+            <summary>
+              <span class="row__id">T-17</span>
+              <span class="row__title">Replace dashboard polling with SSE</span>
+              <span class="row__prio row__prio--high">high</span>
+              <span class="row__age">18m ago</span>
+              <span class="row__toggle" aria-hidden="true">
+                <svg width="9" height="9" viewBox="0 0 9 9" fill="none">
+                  <path d="m3 1.5 3 3-3 3" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" />
+                </svg>
+              </span>
+            </summary>
+            <div class="row__body">
+              <p class="row__details">
+                The metrics table refetches every 2s and re-renders the whole grid. Move to a pushed snapshot
+                channel, keep a slow poll only as a fallback, and drop the skeleton flicker on every tick.
+              </p>
+              <div class="row__files">
+                <span class="file">src/web/useMetrics.ts</span>
+                <span class="file">src/server/stream.ts</span>
+                <span class="file">src/web/MetricsTable.tsx</span>
+              </div>
+              <div class="row__detail-meta">created 10 Dec 08:12 · updated 10 Dec 22:29 · #viewer #realtime</div>
+            </div>
+          </details>
+
+          <details class="row">
+            <summary>
+              <span class="row__id">T-18</span>
+              <span class="row__title">Fix flaky checkout e2e on CI</span>
+              <span class="row__prio row__prio--urgent">urgent</span>
+              <span class="row__age">26m ago</span>
+              <span class="row__toggle" aria-hidden="true">
+                <svg width="9" height="9" viewBox="0 0 9 9" fill="none">
+                  <path d="m3 1.5 3 3-3 3" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" />
+                </svg>
+              </span>
+            </summary>
+          </details>
+
+          <details class="row">
+            <summary>
+              <span class="row__id">T-21</span>
+              <span class="row__title">Token refresh loop on Safari</span>
+              <span class="row__prio">low</span>
+              <span class="row__age">2h ago</span>
+              <span class="row__toggle" aria-hidden="true">
+                <svg width="9" height="9" viewBox="0 0 9 9" fill="none">
+                  <path d="m3 1.5 3 3-3 3" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" />
+                </svg>
+              </span>
+            </summary>
+          </details>
+
+          <details class="row">
+            <summary>
+              <span class="row__id">T-23</span>
+              <span class="row__title">Split worker queue per tenant</span>
+              <span class="row__prio">normal</span>
+              <span class="row__age">4h ago</span>
+              <span class="row__toggle" aria-hidden="true">
+                <svg width="9" height="9" viewBox="0 0 9 9" fill="none">
+                  <path d="m3 1.5 3 3-3 3" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" />
+                </svg>
+              </span>
+            </summary>
+          </details>
+
+          <details class="row">
+            <summary>
+              <span class="row__id">T-24</span>
+              <span class="row__title">Add an empty state to the deployments table</span>
+              <span class="row__prio">normal</span>
+              <span class="row__age">6h ago</span>
+              <span class="row__toggle" aria-hidden="true">
+                <svg width="9" height="9" viewBox="0 0 9 9" fill="none">
+                  <path d="m3 1.5 3 3-3 3" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" />
+                </svg>
+              </span>
+            </summary>
+          </details>
+
+          <details class="row">
+            <summary>
+              <span class="row__id">T-25</span>
+              <span class="row__title">Write the incident runbook for the API outage</span>
+              <span class="row__prio row__prio--high">high</span>
+              <span class="row__age">1d ago</span>
+              <span class="row__toggle" aria-hidden="true">
+                <svg width="9" height="9" viewBox="0 0 9 9" fill="none">
+                  <path d="m3 1.5 3 3-3 3" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" />
+                </svg>
+              </span>
+            </summary>
+          </details>
+
+          <details class="row">
+            <summary>
+              <span class="row__id">T-26</span>
+              <span class="row__title">Remove the legacy CSV exporter</span>
+              <span class="row__prio">low</span>
+              <span class="row__age">3d ago</span>
+              <span class="row__toggle" aria-hidden="true">
+                <svg width="9" height="9" viewBox="0 0 9 9" fill="none">
+                  <path d="m3 1.5 3 3-3 3" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" />
+                </svg>
+              </span>
+            </summary>
+          </details>
+        </div>
+
+        <details class="settled" open>
+          <summary>
+            <h2 class="eyebrow">Settled</h2>
+            <span class="settled__count">03</span>
+            <span class="section-rule" aria-hidden="true"></span>
+            <span class="section-note">collapsed by default</span>
+          </summary>
+          <div class="settled__body">
+            <div class="settled-row">
+              <span class="row__id">T-20</span>
+              <span class="row__title">Sketch the viewer header</span>
+              <span class="row__prio">done</span>
+              <span class="row__age">4h ago</span>
+            </div>
+            <div class="settled-row">
+              <span class="row__id">T-12</span>
+              <span class="row__title">Decide tickets live in .config/tickety</span>
+              <span class="row__prio">done</span>
+              <span class="row__age">1d ago</span>
+            </div>
+            <div class="settled-row">
+              <span class="row__id">T-13</span>
+              <span class="row__title">Adopt the npm tickety package name</span>
+              <span class="row__prio">dropped</span>
+              <span class="row__age">2d ago</span>
+            </div>
+          </div>
+        </details>
+      </section>
+
+      <section class="specimens" aria-labelledby="specimens">
+        <div class="section-head">
+          <h2 class="eyebrow" id="specimens">State specimens</h2>
+          <span class="section-rule" aria-hidden="true"></span>
+          <span class="section-note">not part of the live screen</span>
+        </div>
+        <div class="specimens__grid">
+          <div class="specimen specimen--missing">
+            <div class="specimen__label">No ticket file</div>
+            <h3>Waiting for the first ticket</h3>
+            <p>
+              Nothing has been written yet. Ask your agent to open a ticket; this page picks it up the moment the
+              file appears.
+            </p>
+            <span class="pathline">.config/tickety/tickets.json</span>
+          </div>
+
+          <div class="specimen">
+            <div class="specimen__label">Unreadable file</div>
+            <div class="notice notice--error">
+              <div>
+                <strong>tickets.json could not be read</strong>
+                Expected ',' or '}' after property value · line 7, column 3
+              </div>
+            </div>
+            <p style="margin-top: 12px; margin-bottom: 0">
+              The last readable snapshot stays on screen, dimmed, until the file is fixed.
+            </p>
+          </div>
+
+          <div class="specimen">
+            <div class="specimen__label">Not ignored by git</div>
+            <div class="notice">
+              <div>
+                <strong>tickets.json is tracked or not ignored</strong>
+                Ask your agent to add .config/tickety/ to .gitignore.
+              </div>
+            </div>
+            <p style="margin-top: 12px; margin-bottom: 0">
+              Tickets are project-local and private. The viewer only warns; it never edits your repository.
+            </p>
+          </div>
+
+          <div class="specimen">
+            <div class="specimen__label">Empty</div>
+            <div class="empty-stub">
+              <span>No tickets yet</span>
+              <span style="opacity: 0.7">ask your agent to open one</span>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <span>mockup A · dispatch</span>
+      <span>.config/tickety/tickets.json</span>
+      <span>read-only</span>
+      <span>port 4712</span>
+      <span class="footer__right">edits go through your agent</span>
+    </footer>
+  </body>
+</html>

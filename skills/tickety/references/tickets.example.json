@@ -1,0 +1,61 @@
+{
+  "version": 1,
+  "updatedAt": "2026-12-10T09:12:44.000Z",
+  "tickets": [
+    {
+      "id": "T-14",
+      "title": "Ship the billing webhook retry queue",
+      "status": "doing",
+      "priority": "high",
+      "details": "Retries use per-event backoff and a dead-letter queue after 8 attempts.\n\n2026-12-10 — Chose a 30s base delay after checking provider limits.",
+      "tags": ["billing", "api"],
+      "files": ["src/billing/queue.ts"],
+      "createdAt": "2026-12-08T09:00:00.000Z",
+      "updatedAt": "2026-12-10T09:10:00.000Z"
+    },
+    {
+      "id": "T-15",
+      "title": "Add an empty state to the deployments table",
+      "status": "todo",
+      "priority": "normal",
+      "details": "Show a call to action when the project has no deployments yet.",
+      "tags": ["ui"],
+      "files": ["src/web/DeploymentsTable.tsx"],
+      "createdAt": "2026-12-10T10:00:00.000Z",
+      "updatedAt": "2026-12-10T10:00:00.000Z"
+    },
+    {
+      "id": "T-16",
+      "title": "Write the incident runbook for the API outage",
+      "status": "blocked",
+      "priority": "urgent",
+      "details": "Blocked on the on-call rota being confirmed for January.",
+      "tags": ["ops", "docs"],
+      "files": [],
+      "createdAt": "2026-12-09T13:20:00.000Z",
+      "updatedAt": "2026-12-10T08:05:00.000Z"
+    },
+    {
+      "id": "T-17",
+      "title": "Audit contrast on the settings page",
+      "status": "done",
+      "priority": "normal",
+      "details": "All text now meets WCAG AA against both themes.",
+      "tags": ["a11y"],
+      "files": ["src/web/Settings.tsx"],
+      "createdAt": "2026-12-07T11:00:00.000Z",
+      "updatedAt": "2026-12-09T16:40:00.000Z"
+    },
+    {
+      "id": "T-18",
+      "title": "Adopt the npm tickety package name",
+      "status": "dropped",
+      "priority": "low",
+      "details": "Name is held by an unrelated 2019 module; not worth acquiring.",
+      "tags": ["naming"],
+      "files": [],
+      "createdAt": "2026-12-06T09:00:00.000Z",
+      "updatedAt": "2026-12-06T09:30:00.000Z"
+    }
+  ]
+}
